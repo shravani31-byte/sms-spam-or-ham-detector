@@ -1,23 +1,25 @@
-import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer #TfidfVectorizer is used convert text into numeric
+from sklearn.feature_extraction.text import TfidfVectorizer
 
-df = pd.read_csv(
-    "data/raw/SMSSPAMCOLLECTION.csv",
-    sep="\t",
-    names=["label", "message"]
-)
-df = df.drop_duplicates()
-# Convert text into lowercase
-df["message"] = df["message"].str.lower()
 
-# Separate input and output
-X = df["message"]
-y = df["label"]
+class FeatureExtractor:
 
-# Convert text into numerical features
-tfidf = TfidfVectorizer()
+    def __init__(self):
+        self.vectorizer = TfidfVectorizer(
+            max_features=5000
+        )
 
-X_tfidf = tfidf.fit_transform(X)
+    def fit_transform(self, X_train):
 
-print("Original messages:", X.shape)
-print("TF-IDF matrix:", X_tfidf.shape)
+        X_train_tfidf = self.vectorizer.fit_transform(X_train)
+
+        print("TF-IDF Training Shape:", X_train_tfidf.shape)
+
+        return X_train_tfidf
+
+    def transform(self, X_test):
+
+        X_test_tfidf = self.vectorizer.transform(X_test)
+
+        print("TF-IDF Testing Shape:", X_test_tfidf.shape)
+
+        return X_test_tfidf

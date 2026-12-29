@@ -8,7 +8,7 @@ class TrainTestSplit:
 
     def split_data(self):
 
-        X = self.data["message"]
+        X = self.data["cleaned_message"].fillna("")
         y = self.data["label"]
 
         X_train, X_test, y_train, y_test = train_test_split(

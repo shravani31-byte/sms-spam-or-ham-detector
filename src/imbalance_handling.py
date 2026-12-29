@@ -1,31 +1,58 @@
-from sklearn.model_selection import train_test_split
+from imblearn.over_sampling import RandomOverSampler
+from imblearn.under_sampling import RandomUnderSampler
+from imblearn.over_sampling import SMOTE
+class ImbalanceHandler:
 
+    def __init__(self, X_train, y_train):
+        self.X_train = X_train
+        self.y_train = y_train
 
-class TrainTestSplit:
+    def random_oversampling(self):
 
-    def __init__(self, data):
-        self.data = data.copy()
+        print("Before Oversampling:")
+        print(self.y_train.value_counts())
 
-    def split_data(self):
+        sampler = RandomOverSampler(random_state=42)
 
-        X = self.data["message"]
-        y = self.data["label"]
-
-        X_train, X_test, y_train, y_test = train_test_split(
-            X,
-            y,
-            test_size=0.20,
-            random_state=42,
-            stratify=y
+        X_resampled, y_resampled = sampler.fit_resample(
+            self.X_train,
+            self.y_train
         )
 
-        print("Training Data Shape:", X_train.shape)
-        print("Testing Data Shape:", X_test.shape)
+        print("\nAfter Oversampling:")
+        print(y_resampled.value_counts())
 
-        print("\nTraining Class Distribution:")
-        print(y_train.value_counts())
+        return X_resampled, y_resampled
 
-        print("\nTesting Class Distribution:")
-        print(y_test.value_counts())
+    def random_undersampling(self):
 
-        return X_train, X_test, y_train, y_test
+        print("Before Undersampling:")
+        print(self.y_train.value_counts())
+
+        sampler = RandomUnderSampler(random_state=42)
+
+        X_resampled, y_resampled = sampler.fit_resample(
+            self.X_train,
+            self.y_train
+        )
+
+        print("\nAfter Undersampling:")
+        print(y_resampled.value_counts())
+
+        return X_resampled, y_resampled
+    def smote_oversampling(self):
+
+        print("Before SMOTE:")
+        print(self.y_train.value_counts())
+
+        sampler = SMOTE(random_state=42)
+
+        X_resampled, y_resampled = sampler.fit_resample(
+        self.X_train,
+        self.y_train
+        )
+
+        print("\nAfter SMOTE:")
+        print(y_resampled.value_counts())
+
+        return X_resampled, y_resampled
