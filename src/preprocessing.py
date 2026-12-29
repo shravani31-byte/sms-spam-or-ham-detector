@@ -27,7 +27,7 @@ print(df[["clean_message", "tokens"]].head(10))
 stop_words = set(stopwords.words('english'))
 
 # Preserve important negation words
-stop_words = stop_words - {'not', 'no', 'nor'}
+stop_words = stop_words - {'not', 'no', 'nor'} #stopwords are commonly used words
 
 # Remove stopwords
 df["tokens_without_stopwords"] = df["tokens"].apply(

@@ -1,5 +1,5 @@
 import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import TfidfVectorizer #TfidfVectorizer is used convert text into numeric
 
 df = pd.read_csv(
     "data/raw/SMSSPAMCOLLECTION.csv",
