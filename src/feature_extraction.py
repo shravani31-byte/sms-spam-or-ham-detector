@@ -1,3 +1,5 @@
+import joblib
+from config import MODEL_PATH
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 
@@ -23,3 +25,10 @@ class FeatureExtractor:
         print("TF-IDF Testing Shape:", X_test_tfidf.shape)
 
         return X_test_tfidf
+
+    def save_vectorizer(self):
+
+        MODEL_PATH.mkdir(parents=True, exist_ok=True)
+        file_path = MODEL_PATH / "tfidf_vectorizer.pkl"
+        joblib.dump(self.vectorizer, file_path)
+        print("TF-IDF Vectorizer saved successfully!")
