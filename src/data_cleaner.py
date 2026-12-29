@@ -1,3 +1,4 @@
+from config import INTERIM_DATA_PATH
 class DataCleaner:
     def __init__(self, data):
         self.data=data.copy()
@@ -25,3 +26,10 @@ class DataCleaner:
          print("Dataset Shape After Cleaning:", self.data.shape)
 
          return self.data
+    
+    def save_cleaned_data(self):
+        INTERIM_DATA_PATH.mkdir(parents=True, exist_ok=True)
+
+        file_path = INTERIM_DATA_PATH / "cleaned_data.csv"
+
+        self.data.to_csv(file_path, index=False)
